@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maison Sauvage · отбор брендов</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:16px/1.4 Manrope,system-ui,-apple-system,sans-serif;color:#f4efe6;display:grid;place-items:center;
+background:radial-gradient(1200px 600px at 20% -10%,#3a2a18 0,transparent 60%),radial-gradient(900px 500px at 110% 110%,#1d2b22 0,transparent 55%),#0d0c0a}
+form{width:min(380px,90vw);padding:34px 28px;border:1px solid #ffffff1f;border-radius:22px;background:#ffffff0a;
+backdrop-filter:blur(14px);box-shadow:0 30px 80px #0008;text-align:center;animation:in .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.k{letter-spacing:.32em;font-size:11px;color:#c9a76a;text-transform:uppercase}
+h1{font:600 30px/1.1 Georgia,serif;margin:10px 0 6px;background:linear-gradient(90deg,#f4efe6,#d9b77a);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0 0 22px;color:#bdb4a5;font-size:14px}
+input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #ffffff2a;background:#0008;color:#fff;font:inherit;outline:none;transition:border .2s}
+input:focus{border-color:#c9a76a}
+button{margin-top:12px;width:100%;padding:14px;border:0;border-radius:12px;font:800 15px Manrope,system-ui;cursor:pointer;
+color:#1a1206;background:linear-gradient(90deg,#e8c98a,#c9a76a);transition:transform .15s,filter .2s}
+button:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.e{min-height:20px;margin-top:10px;font-size:13px;color:#ff9a8a}
+</style></head><body>
+<form id="f" autocomplete="on">
+<div class="k">Maison Sauvage</div>
+<h1>Отбор брендов</h1>
+<p>Страница закрыта. Введите пароль.</p>
+<input id="p" type="password" placeholder="Пароль" autocomplete="current-password" autofocus>
+<button>Открыть</button>
+<div class="e" id="e"></div>
+</form>
+<script>
+const SALT="S+vBD+ACxh/bnlnQfr7EtQ==",ITER=300000,WR=["ryK+AqwwUnaNGfT22bTdfMOSjFgIEUQzQ9PtiECrAiUmKXwhKRQ2PNCjT/gwKuembNyiejHYF84dSDaqSAw5+/xDp+ha0OalT0qKPmtNypEc83Iolmov5GjLyKfIEVnqAQ25FKmH9sHVueMtJPxsrariQT421RaTZJE2n5OVHxMRB22WBIYFy4DhNGe1coQ8U6QWiw==", "9+RqF5jVe72JMBzAAcqVxEG9Oz0DMhX8ZnAzNjr5zBpSrVjZW8Oo3GUFTqptnVSxA7geVCTkzjVKfHThRHR+7sYQ/aUI9hFG9N0mOCbRU9aNwBQ4YJHGd3uUrQqiq4ddPlXmop39MATB47k/4eW5yc2hxEmWXzYuNt7wsRbnIosYRQ91Xdvnjc+MRbNroX8Y1Ors", "IvJd0607djn0aO3Vat0t+2bq/da5aVAEshz1eVmmcOFzr+IVdvAd3mlLDF0+U6vTxBAixe82K9mDtZLHpEPwXyzkfheqiZ0STm0wH4ULtz8iVr6Iukis/hZRFrKzfBz8yoASoB+MLgXBuhErRaCWwzuzcEu2fkn0pOnu88DqNQ/0Z1ve5Ebh2cZWmeu9fw/p9T85", "kqQQl/J+ArP5A8tPmAcnKuoXcfek5ePIhxZZ3QwKLJq3mM1xuv3DughoQ2Tryji4+wiwyUh3lXADu7uLJaj1uEcxQkGCEQ4PXMkB9dFe6jd2xtyKUYJxb6cm4bjZGCew7evV15+z8+EoAvI8JqsOFsEG3lrzIEoSbFrY5wZzkGzZT69r3Zsa1l7vADGf42q+RI+W"],PAGE="p.bin";
+const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open_(acc){const ck=await crypto.subtle.importKey('raw',u8(acc.ck),'AES-GCM',false,['decrypt']);
+const r=await fetch(PAGE,{cache:'no-store'});const buf=new Uint8Array(await r.arrayBuffer());
+const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},ck,buf.slice(12)));
+const inj='<script>window.__otb='+JSON.stringify({tok:acc.tok,w:acc.w})+'<\/script>';
+document.open();document.write(html.replace(/<head>/i,'<head>'+inj));document.close()}
+async function tryPw(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(SALT),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+for(const w of WR){try{const b=u8(w);const t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));return JSON.parse(new TextDecoder().decode(t))}catch(e){}}
+return null}
+(async()=>{try{const s=localStorage.getItem('otb_acc');if(s){await open_(JSON.parse(s));return}}catch(e){localStorage.removeItem('otb_acc')}})();
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const E=document.getElementById('e');E.textContent='Проверяю…';
+const acc=await tryPw(document.getElementById('p').value);if(!acc){E.textContent='Пароль не подошёл';return}
+try{localStorage.setItem('otb_acc',JSON.stringify(acc))}catch(e){}E.textContent='';try{await open_(acc)}catch(e){E.textContent='Не открылось, обновите страницу'}};
+</script></body></html>
