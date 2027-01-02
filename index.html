@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maison Sauvage · отбор брендов</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:16px/1.4 Manrope,system-ui,-apple-system,sans-serif;color:#f4efe6;display:grid;place-items:center;
+background:radial-gradient(1200px 600px at 20% -10%,#3a2a18 0,transparent 60%),radial-gradient(900px 500px at 110% 110%,#1d2b22 0,transparent 55%),#0d0c0a}
+form{width:min(380px,90vw);padding:34px 28px;border:1px solid #ffffff1f;border-radius:22px;background:#ffffff0a;
+backdrop-filter:blur(14px);box-shadow:0 30px 80px #0008;text-align:center;animation:in .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.k{letter-spacing:.32em;font-size:11px;color:#c9a76a;text-transform:uppercase}
+h1{font:600 30px/1.1 Georgia,serif;margin:10px 0 6px;background:linear-gradient(90deg,#f4efe6,#d9b77a);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0 0 22px;color:#bdb4a5;font-size:14px}
+input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #ffffff2a;background:#0008;color:#fff;font:inherit;outline:none;transition:border .2s}
+input:focus{border-color:#c9a76a}
+button{margin-top:12px;width:100%;padding:14px;border:0;border-radius:12px;font:800 15px Manrope,system-ui;cursor:pointer;
+color:#1a1206;background:linear-gradient(90deg,#e8c98a,#c9a76a);transition:transform .15s,filter .2s}
+button:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.e{min-height:20px;margin-top:10px;font-size:13px;color:#ff9a8a}
+</style></head><body>
+<form id="f" autocomplete="on">
+<div class="k">Maison Sauvage</div>
+<h1>Отбор брендов</h1>
+<p>Страница закрыта. Введите пароль.</p>
+<input id="p" type="password" placeholder="Пароль" autocomplete="current-password" autofocus>
+<button>Открыть</button>
+<div class="e" id="e"></div>
+</form>
+<script>
+const SALT="S+vBD+ACxh/bnlnQfr7EtQ==",ITER=300000,WR=["dPU9CUK+zBh6l1ATNhEdbsgUO9VhDkirbzchoiQZvI0X3gwOAb3t/XSWjRcwvORbZL8bFHJpLymv+duHsTqESNRUyrWN46HzxfuOVr/zuS+hOjd90w0PcWMu4cE7EO86T5r3MI77ziLadeUtJ3kF7MMWt5gckeXrXf3lfYUQnFdP1K4m5jRtevuGGO8VJmEFwTgVOw==", "e07d1qQXEhAJoucMGA3IajlVT8GPBr01A3PKMFW08ciFYypO1rPCHz0tPwC3r+2Nn5nvQuQP+Wfmi0Ojq3p/injPaeOVEE/M+Xxa9PjaP/Dcxirb+KUKrDtQstXoLVNgwJ0qGwP7e3lUabx/dH6tKR8reuSqGDOVeLF7kXYufFyaIqG9je1DmUkKEMVQBhMo9JJD", "LcqF0CUtDx6ugwik0sFGAD3hhXk8vAxbsLAa/axnbfmQWoVY7+05bJuOBlpxBJpAkrUjMvPiQDqD6Ts5ijK7oQ0wJoQ3ItVQhii47fNqJu4CpFuT9ztClmonzNi+010kjSQduPyWzBK5ShHIjJepfUFi4qV9nSL8KhWSOxlXRbIEMdbuhiivnMmOWg1uMbE/JEu2", "XVsLiMRk5+B8fB/TnfDiTF/lJRdFSM7wB9v8laEKRn06ZF0E+zcf/k3YwykouUK+6KS1ZGHNZIhBmn6N1blPjdSKwVxxCz8Udd44LzNrbpoMhlJs/yH5kg7muw94fwvH0oWLeaftCXY1JPqI5roJKFqhSgDuHpBODIsX4otVl2FFHhr0rEouRkCcOH7wanSQ/FeC", "+q5vAxzDKLTvPTqLKBWr0jbV5yLI7gKw18BQM8EHfY11o09aSrKMCqdkXLlkiSO+fjMsfNGGpUKKYprh0GXFU+ro9MfeQYNFjkAJYgHFgKH+H+g2/aOODfKxMMukUtgDk4hPt7VwqJFmiuT0Ju47uQ/Kilnc5EyL5qhh2Bv0s2oWZyXCwEsHTvM0g3PwvyUQI1SJ"],PAGE="p.bin";
+const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open_(acc){const ck=await crypto.subtle.importKey('raw',u8(acc.ck),'AES-GCM',false,['decrypt']);
+const r=await fetch(PAGE,{cache:'no-store'});const buf=new Uint8Array(await r.arrayBuffer());
+const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},ck,buf.slice(12)));
+const inj='<script>window.__otb='+JSON.stringify({tok:acc.tok,w:acc.w})+'<\/script>';
+document.open();document.write(html.replace(/<head>/i,'<head>'+inj));document.close()}
+async function tryPw(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(SALT),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+for(const w of WR){try{const b=u8(w);const t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));return JSON.parse(new TextDecoder().decode(t))}catch(e){}}
+return null}
+(async()=>{const h=location.hash.match(/^#k=(.+)$/);if(h){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+const a=await tryPw(decodeURIComponent(h[1]));if(a){try{localStorage.setItem('otb_acc',JSON.stringify(a))}catch(e){}try{await open_(a);return}catch(e){}}}
+try{const s=localStorage.getItem('otb_acc');if(s){await open_(JSON.parse(s));return}}catch(e){localStorage.removeItem('otb_acc')}})();
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const E=document.getElementById('e');E.textContent='Проверяю…';
+const acc=await tryPw(document.getElementById('p').value);if(!acc){E.textContent='Пароль не подошёл';return}
+try{localStorage.setItem('otb_acc',JSON.stringify(acc))}catch(e){}E.textContent='';try{await open_(acc)}catch(e){E.textContent='Не открылось, обновите страницу'}};
+</script></body></html>
